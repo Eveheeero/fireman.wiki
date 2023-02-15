@@ -22,14 +22,38 @@
       > parser->canParse(&source)
       >
       > ??Parser->doCanParse(QIODevice *source) 이용해 각각 포맷 별 타입 확인
-   4. 기본적인 정보 파싱(아키텍쳐 및 비트), context.image()에 프로그램 바이너리가 있는 것으로 추측
+   4. 정적 정보 파싱, context.image()에 프로그램 바이너리가 있는 것으로 추측
       > suitableParser->parse(&source, context.image().get(), context.logToken());
       >
       > nc/core/input/Parser.cpp -> nc/input/??/??Parser.cpp::doParse()
       1. 이미지 헤더 파싱으로 아키텍쳐 확인
       2. 32비트인지 64비트인지 확인
-3. 섹션 및 심볼 출력 (중요한 내용은 아니다)
-4. 정상적이면 디스어셈블 진행 (자세 설명 필요)
+      3. 비트에 맞는 파싱 진행
+         > ??ParserImpl(source, image, log).parse<??>();
+         >
+         > nc/input/??/??Parser.cpp::??ParserImpl::parse()
+         1. 파일 헤더 파싱
+         2. 추가 헤더 파싱
+         3. 섹션 파싱
+         4. 심볼 파싱
+         5. import 파싱
+         6. reloc 파싱
+         7. exports 파싱
+3. 섹션 및 심볼 출력 (옵션)
+4. 정상적이면 디스어셈블 진행
+   > nc::core::Driver::disassemble(context); (from과 to가 정해졌으면 nc::core::Driver::disassemble(context, section, from_addr, to_addr);)
+   >
+   > nc/core/Driver.cpp::disassemble(Context &context)
+   >
+   > 섹션별 disassemble(context, section);
+   >
+   > disassemble(context, section, 섹션시작주소, 섹션끝주소);
+   >
+   > disassemble(Context &context, const image::ByteSource *source, ByteAddr begin, ByteAddr end)
+5. 인스트럭션 출력 (옵션
+   > openFileForWritingAndCall(instructionsFile, [&](QTextStream &out) { context.instructions()->print(out); });
+6. 디컴파일
+   > nc::core::Driver::decompile(context);
 
 ## GUI
 
