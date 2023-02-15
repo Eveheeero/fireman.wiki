@@ -57,6 +57,10 @@
    > openFileForWritingAndCall(instructionsFile, [&](QTextStream &out) { context.instructions()->print(out); });
 6. 디컴파일
    > nc::core::Driver::decompile(context);
+   >
+   > context.image()->platform().architecture()->masterAnalyzer()->decompile(context);
+   >
+   > nc/arch/??/??MasterAnalyzer.cpp가 생성됨, 이후 nc/core/MasterAnalyzer와 번갈아가면서 수행
 
 ## GUI
 
