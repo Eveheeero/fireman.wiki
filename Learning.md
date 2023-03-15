@@ -1,10 +1,13 @@
-# Snowman
+# Learning
+
+## Snowman
 
 > Snowmman의 파싱 방법은 두가지로 나뉠 수 있습니다.
+>
 > - CLI(nocode)
 > - GUI
 
-## CLI(nocode)
+### CLI(nocode)
 
 > 1 ~ 5단계까지는 아키텍쳐가 뭔지, 인스트럭션이 뭔지 뽑아내는 과정, 캡스톤라이브러리와 goblin라이브러리로 대체 가능
 
@@ -53,7 +56,7 @@
    >
    > disassemble(Context &context, const image::ByteSource *source, ByteAddr begin, ByteAddr end)
    context.image()->platform().architecture() (nc/core/arch/Architecture.h를 상속받은 nc/arch/??Architecture.cpp) ->createDisassembler() (nc/core/arch/Disassembler.cpp) ->disassemble() 을 통해 디스어셈블 실행
-5. 인스트럭션 출력 (옵션
+5. 인스트럭션 출력 (옵션)
    > openFileForWritingAndCall(instructionsFile, [&](QTextStream &out) { context.instructions()->print(out); });
 6. 디컴파일
    > nc::core::Driver::decompile(context);
@@ -62,10 +65,12 @@
    >
    > nc/arch/??/??MasterAnalyzer.cpp가 생성됨, 이후 nc/core/MasterAnalyzer와 번갈아가면서 수행
 
-## GUI
+### GUI
 
 ...
 
-# xAnalyzer
-# Radare2 (?)
-# Ghidra (?)
+## xAnalyzer
+
+## Radare2 (?)
+
+## Ghidra (?)
